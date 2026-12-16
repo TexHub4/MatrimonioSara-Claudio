@@ -471,6 +471,99 @@ body{
     }
 }
 
+
+/* PROGRAMMA DELLA GIORNATA */
+
+.timeline-card {
+    padding: 35px 30px;
+}
+
+.wedding-timeline {
+    --time-width: 90px;
+    --icon-width: 44px;
+
+    position: relative;
+    max-width: 650px;
+    margin: 35px auto 10px;
+}
+
+.wedding-timeline::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: calc(var(--time-width) + var(--icon-width) / 2);
+    width: 2px;
+    background: #c5ad82;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: var(--time-width) var(--icon-width) 1fr;
+    align-items: center;
+    min-height: 85px;
+    position: relative;
+}
+
+.timeline-time {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    color: #38332e;
+    white-space: nowrap;
+}
+
+.timeline-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-width);
+    height: 48px;
+    background: white;
+    font-size: 29px;
+}
+
+.timeline-event {
+    padding-left: 35px;
+    text-align: left;
+    font-family: 'Parisienne', cursive;
+    font-size: 1.65rem;
+    color: #746b63;
+}
+
+@media (max-width: 600px) {
+
+    .timeline-card {
+        padding: 28px 15px;
+    }
+
+    .wedding-timeline {
+        --time-width: 75px;
+        --icon-width: 38px;
+        margin-top: 28px;
+    }
+
+    .timeline-item {
+        min-height: 78px;
+    }
+
+    .timeline-time {
+        font-size: 1.15rem;
+    }
+
+    .timeline-icon {
+        font-size: 25px;
+        height: 42px;
+    }
+
+    .timeline-event {
+        padding-left: 15px;
+        font-size: 1.35rem;
+    }
+}
+
 </style>
     <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -858,6 +951,50 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
        href="SaraClaudio2027.ics">
        📧 Outlook
     </a>
+</div>
+
+<div class="card timeline-card">
+
+    <h2>🕰️ Programma della giornata</h2>
+
+    <p>
+        Ecco come trascorreremo insieme il nostro giorno speciale 🤍
+    </p>
+
+    <div class="wedding-timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-time">15:30</div>
+            <div class="timeline-icon">⛪</div>
+            <div class="timeline-event">Cerimonia</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">17:30</div>
+            <div class="timeline-icon">🎷</div>
+            <div class="timeline-event">Arrivo in location e aperitivo</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">19:30</div>
+            <div class="timeline-icon">🍽️</div>
+            <div class="timeline-event">Cena</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">21:30</div>
+            <div class="timeline-icon">🎂</div>
+            <div class="timeline-event">Torta nuziale</div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">22:00</div>
+            <div class="timeline-icon">🥂</div>
+            <div class="timeline-event">Open bar e festa</div>
+        </div>
+
+    </div>
+
 </div>
 
     <div class="card">
