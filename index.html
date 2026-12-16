@@ -472,6 +472,7 @@ body{
 }
 
 
+
 /* PROGRAMMA DELLA GIORNATA */
 
 .timeline-card {
@@ -507,36 +508,47 @@ body{
 /* Colonna centrale con emoji */
 .timeline-icon {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 70px;
     height: 48px;
-    background: #faf8f5;
+    background: transparent;
     font-size: 29px;
 }
 
-/* Linea verticale interrotta in corrispondenza delle emoji */
-.wedding-timeline::before {
+/* Segmenti della linea */
+.timeline-icon::before,
+.timeline-icon::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
     left: 50%;
     transform: translateX(-50%);
     width: 2px;
+    height: 18px;
     background: #c5ad82;
+    z-index: -1;
 }
 
-/* Copertura bianca dietro ogni emoji */
+/* Linea sopra l'emoji */
 .timeline-icon::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 70px;
-    height: 58px;
-    background: transparent;
+    bottom: 100%;
+}
+
+/* Linea sotto l'emoji */
+.timeline-icon::after {
+    top: 100%;
+}
+
+/* Nessuna linea prima della prima emoji */
+.timeline-item:first-child .timeline-icon::before {
+    display: none;
+}
+
+/* Nessuna linea dopo l'ultima emoji */
+.timeline-item:last-child .timeline-icon::after {
+    display: none;
 }
 
 /* Descrizione evento */
@@ -551,6 +563,7 @@ body{
 
 /* VERSIONE MOBILE */
 @media (max-width: 600px) {
+
     .wedding-timeline {
         width: 100%;
         max-width: 380px;
@@ -571,11 +584,6 @@ body{
         width: 55px;
         height: 42px;
         font-size: 25px;
-    }
-
-    .timeline-icon::before {
-        width: 55px;
-        height: 52px;
     }
 
     .timeline-event {
