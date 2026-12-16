@@ -483,7 +483,8 @@ body{
     --icon-width: 44px;
 
     position: relative;
-    max-width: 650px;
+    width: fit-content;
+    max-width: 100%;
     margin: 35px auto 10px;
 }
 
@@ -519,12 +520,15 @@ body{
 .timeline-icon {
     position: relative;
     z-index: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: var(--icon-width);
     height: 48px;
-    background: white;
+
+    background: transparent;
     font-size: 29px;
 }
 
@@ -546,10 +550,13 @@ body{
     }
 
     .wedding-timeline {
-        --time-width: 75px;
-        --icon-width: 38px;
-        margin-top: 28px;
-    }
+    --time-width: 75px;
+    --icon-width: 38px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 28px auto 10px;
+}
 
     .timeline-item {
         min-height: 78px;
