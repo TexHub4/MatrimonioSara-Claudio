@@ -478,83 +478,79 @@ body{
     padding: 35px 30px;
 }
 
-
-/* TIMELINE MATRIMONIO */
-
 .wedding-timeline {
     position: relative;
-
     width: 580px;
     max-width: 100%;
-
     margin: 35px auto 10px;
 }
 
-.wedding-timeline::before {
-    content: "";
-    position: absolute;
-
-    top: 8px;
-    bottom: 8px;
-
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 2px;
-    background: #c5ad82;
-}
-
+/* Singolo appuntamento */
 .timeline-item {
     display: grid;
-
-    grid-template-columns: 1fr 70px 1fr;
-
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
     align-items: center;
-
     min-height: 85px;
     position: relative;
 }
 
+/* Orario */
 .timeline-time {
     text-align: right;
     padding-right: 20px;
-
     font-family: 'Playfair Display', serif;
     font-size: 1.35rem;
     color: #38332e;
     white-space: nowrap;
 }
 
+/* Colonna centrale con emoji */
 .timeline-icon {
     position: relative;
-    z-index: 1;
-
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 70px;
     height: 48px;
-
-    background: transparent;
+    background: #fff;
     font-size: 29px;
 }
 
+/* Linea verticale interrotta in corrispondenza delle emoji */
+.wedding-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: #c5ad82;
+}
+
+/* Copertura bianca dietro ogni emoji */
+.timeline-icon::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 70px;
+    height: 58px;
+    background: #fff;
+}
+
+/* Descrizione evento */
 .timeline-event {
     text-align: left;
     padding-left: 20px;
-
     font-family: 'Montserrat', sans-serif;
     font-size: 1rem;
     font-weight: 500;
     color: #746b63;
 }
 
-
 /* VERSIONE MOBILE */
-
 @media (max-width: 600px) {
-
     .wedding-timeline {
         width: 100%;
         max-width: 380px;
@@ -562,13 +558,13 @@ body{
     }
 
     .timeline-item {
-        grid-template-columns: 1fr 55px 1.5fr;
+        grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
         min-height: 78px;
     }
 
     .timeline-time {
         font-size: 1.05rem;
-        padding-right: 10px;
+        padding-right: 8px;
     }
 
     .timeline-icon {
@@ -577,12 +573,16 @@ body{
         font-size: 25px;
     }
 
+    .timeline-icon::before {
+        width: 55px;
+        height: 52px;
+    }
+
     .timeline-event {
-        padding-left: 10px;
+        padding-left: 8px;
         font-size: 0.82rem;
     }
 }
-
 </style>
     <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
