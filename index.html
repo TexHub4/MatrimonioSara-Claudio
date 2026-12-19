@@ -1190,6 +1190,20 @@ const weddingDayStart = new Date("2027-05-27T00:00:00+02:00");
 
 const weddingDayEnd = new Date("2027-05-28T00:00:00+02:00");
 
+/* ==========================================
+   MODALITÀ TEST
+========================================== */
+
+// true = simulazione attiva
+// false = funzionamento normale
+
+const TEST_MODE = true;
+
+// Modifica questa data per simulare
+// i diversi momenti del matrimonio
+
+const TEST_DATE = "2027-05-27T10:00:00+02:00";
+
 
 /* ==========================================
    AGGIORNAMENTO SITO
@@ -1213,7 +1227,9 @@ function updateWeddingWebsite() {
 
     if (!countdown) return;
 
-    const now = new Date();
+    const now = TEST_MODE
+        ? new Date(TEST_DATE)
+        : new Date();
 
     const diff = weddingDate.getTime() - now.getTime();
 
