@@ -846,6 +846,41 @@ body {
     max-width: none;
 }
 
+/* ==========================================
+   ALBUM DEI RICORDI
+   ATTIVO DOPO IL MATRIMONIO
+========================================== */
+
+.photo-highlight {
+
+    border: 2px solid #c5ad82;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #faf4e9 100%
+    );
+
+    box-shadow:
+        0 10px 35px rgba(168,138,99,.18);
+
+}
+
+.photo-highlight h2 {
+
+    color: #8f7350;
+
+}
+
+.photo-highlight .btn {
+
+    background: #a88a63;
+
+    box-shadow:
+        0 5px 18px rgba(168,138,99,.20);
+
+}
+
 </style>
     <link rel="stylesheet"
 href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css">
@@ -942,7 +977,7 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
     </a>
 </div>
     
- <div class="card">
+ <div class="card" id="rsvpCard">
     <h2>✅ Conferma presenza</h2>
 
     <p>
@@ -956,7 +991,7 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
     </a>
 </div>
 
-   <div class="card">
+   <<div class="card" id="calendarCard">
     <h2>📅 Salva la data</h2>
 
     <p>
@@ -1024,18 +1059,24 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
 
 </div>
 
-    <div class="card">
+    <div class="card" id="photoCard">
+
     <h2>📸 Foto degli invitati</h2>
 
-    <p>
+    <p id="photoDescription">
         Condividi con noi i tuoi scatti
     </p>
 
-    <a class="btn"
-       target="_blank"
-       href="https://photos.app.goo.gl/U14vkVy3bAd2mgn57">
+    <a
+        class="btn"
+        id="photoButton"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://photos.app.goo.gl/U14vkVy3bAd2mgn57"
+    >
         📷 Apri album fotografico
     </a>
+
 </div>
 
     <div class="card">
@@ -1133,31 +1174,167 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
 </div>
 
 <script>
-    
-const weddingDate = new Date("2027-05-27T15:30:00");
 
-function updateCountdown() {
+/* ==========================================
+   MATRIMONIO SARA & CLAUDIO
+   GESTIONE AUTOMATICA DELLE FASI
+========================================== */
+
+// Date e orari italiani.
+// Il 27 maggio 2027 in Italia è in vigore
+// l'ora legale (UTC+02:00).
+
+const weddingDate = new Date("2027-05-27T15:30:00+02:00");
+
+const weddingDayStart = new Date("2027-05-27T00:00:00+02:00");
+
+const weddingDayEnd = new Date("2027-05-28T00:00:00+02:00");
+
+
+/* ==========================================
+   AGGIORNAMENTO SITO
+========================================== */
+
+function updateWeddingWebsite() {
+
     const countdown = document.getElementById("countdown");
+
+    const photoCard = document.getElementById("photoCard");
+    
+    // Sezioni da nascondere dopo il matrimonio
+
+    const rsvpCard = document.getElementById("rsvpCard");
+
+    const calendarCard = document.getElementById("calendarCard");
+
+    const photoDescription = document.getElementById("photoDescription");
+
+    const photoButton = document.getElementById("photoButton");
+
     if (!countdown) return;
 
-    const diff = weddingDate.getTime() - Date.now();
+    const now = new Date();
 
-    if (diff <= 0) {
-        countdown.textContent = "Ci siamo! 🤍";
-        return;
+    const diff = weddingDate.getTime() - now.getTime();
+
+
+    /* ======================================
+       FASE 1 - PRIMA DEL MATRIMONIO
+    ====================================== */
+
+    if (now < weddingDayStart) {
+
+        const days = Math.floor(diff / 86400000);
+
+        const hours = Math.floor(
+            (diff % 86400000) / 3600000
+        );
+
+        const minutes = Math.floor(
+            (diff % 3600000) / 60000
+        );
+
+        countdown.textContent =
+            `${days} giorni • ${hours} ore • ${minutes} minuti`;
+
     }
 
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const minutes = Math.floor((diff % 3600000) / 60000);
 
-    countdown.textContent =
-        `${days} giorni • ${hours} ore • ${minutes} minuti`;
+    /* ======================================
+       FASE 2 - GIORNO DEL MATRIMONIO
+       DALLE 00:00 ALLE 15:29
+    ====================================== */
+
+    else if (now < weddingDate) {
+
+        countdown.textContent =
+            "Oggi è il grande giorno! 🤍";
+
+    }
+
+
+    /* ======================================
+       FASE 3 - CERIMONIA
+       DALLE 15:30 ALLE 23:59
+    ====================================== */
+
+    else if (now < weddingDayEnd) {
+
+        countdown.textContent =
+            "Just married 💍";
+
+    }
+
+
+    /* ======================================
+       FASE 4 - DOPO IL MATRIMONIO
+       DAL 28 MAGGIO 2027
+    ====================================== */
+
+    else {
+
+        countdown.textContent =
+            "Grazie per aver condiviso con noi questo giorno speciale 🤍";
+
+        // Nasconde le sezioni non più necessarie
+
+    if (rsvpCard) {
+    rsvpCard.style.display = "none";
+    }
+
+    if (calendarCard) {
+    calendarCard.style.display = "none";
+    }
+
+        // Aggiorna la sezione fotografica
+
+        if (photoDescription) {
+
+            photoDescription.textContent =
+                "Riviviamo insieme i momenti più belli del nostro matrimonio! " +
+                "Condividete i vostri scatti nel nostro album dei ricordi 🤍";
+
+        }
+
+        if (photoButton) {
+
+            photoButton.textContent =
+                "📸 Rivivi i nostri ricordi";
+
+        }
+
+        // Evidenzia la card delle fotografie
+
+        if (photoCard) {
+
+            photoCard.classList.add("photo-highlight");
+
+        }
+
+    }
+
 }
 
-updateCountdown();
-setInterval(updateCountdown, 60000);
 
+/* ==========================================
+   AVVIO AUTOMATICO
+========================================== */
+
+updateWeddingWebsite();
+
+// Aggiorna il sito ogni 30 secondi
+
+setInterval(updateWeddingWebsite, 30000);
+
+// Aggiorna quando l'utente torna sulla scheda
+
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) {
+        updateWeddingWebsite();
+    }
+
+});
 
 </script>
 
