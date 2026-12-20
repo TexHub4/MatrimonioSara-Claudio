@@ -881,6 +881,103 @@ body {
 
 }
 
+/* ==========================================
+   FAQ ACCORDION
+========================================== */
+
+.faq-item {
+    text-align: left;
+    padding: 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(168,138,99,.22);
+}
+
+.faq-item summary {
+    position: relative;
+    display: block;
+    padding: 20px 35px 20px 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #8f7350;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: color .3s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+
+    position: absolute;
+    right: 5px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #a88a63;
+
+    transition: transform .3s ease;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item summary:hover {
+    color: #6f5636;
+}
+
+.faq-answer {
+    padding: 0 10px 20px 0;
+    animation: faqReveal .35s ease;
+}
+
+.faq-answer p {
+    font-size: .98rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+@keyframes faqReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .faq-item summary {
+        font-size: 1rem;
+        padding: 18px 30px 18px 0;
+    }
+
+    .faq-answer p {
+        font-size: .94rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-answer {
+        animation: none;
+    }
+}
+
 </style>
     <link rel="stylesheet"
 href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css">
@@ -991,7 +1088,7 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
     </a>
 </div>
 
-   <<div class="card" id="calendarCard">
+   <div class="card" id="calendarCard">
     <h2>📅 Salva la data</h2>
 
     <p>
@@ -1115,52 +1212,74 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
 
     
 <div class="card faq-card">
+
     <h2>🤔 Ansie, dubbi e perplessità</h2>
 
     <div class="faq-list">
 
-        <div class="faq-item">
-            <h3>C’è qualche limitazione di colore o tipo di abito da indossare?</h3>
-            <p>
-                La cosa più importante per noi è che vi sentiate a vostro agio, 
-                potete indossare quello che volete, che sia abito lungo o corto, colorato o meno.
-            </p>
-        </div>
+        <details class="faq-item" name="wedding-faq">
+            <summary>
+                C’è qualche limitazione di colore o tipo di abito da indossare?
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    La cosa più importante per noi è che vi sentiate
+                    a vostro agio, potete indossare quello che volete,
+                    che sia abito lungo o corto, colorato o meno.
+                </p>
+            </div>
+        </details>
 
-        <div class="faq-item">
-            <h3>È possibile lanciare il riso?</h3>
-            <p>
-                No, purtroppo non sarà possibile lanciare né riso
-                né petali, per disposizione del parroco.
-            </p>
-        </div>
+        <details class="faq-item" name="wedding-faq">
+            <summary>
+                È possibile lanciare il riso?
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    No, purtroppo non sarà possibile lanciare né riso
+                    né petali, per disposizione del parroco.
+                </p>
+            </div>
+        </details>
 
-        <div class="faq-item">
-            <h3>Possiamo portare via i fiori a fine cerimonia?</h3>
-            <p>
-                No, ci penserà Annalisa, la nostra fiorista,
-                a sorprendervi.
-            </p>
-        </div>
+        <details class="faq-item" name="wedding-faq">
+            <summary>
+                Possiamo portare via i fiori a fine cerimonia?
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    No, ci penserà Annalisa, la nostra fiorista,
+                    a sorprendervi.
+                </p>
+            </div>
+        </details>
 
-        <div class="faq-item">
-            <h3>Si possono fare fotografie durante la cerimonia?</h3>
-            <p>
-                Certamente! Vi chiediamo solo di prestare attenzione
-                all'uso del flash e, durante l'ingresso degli sposi,
-                di non intralciare la navata, così da consentire
-                al fotografo di svolgere al meglio il proprio lavoro.
-            </p>
-        </div>
+        <details class="faq-item" name="wedding-faq">
+            <summary>
+                Si possono fare fotografie durante la cerimonia?
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    Certamente! Vi chiediamo solo di prestare attenzione
+                    all'uso del flash e, durante l'ingresso degli sposi,
+                    di non intralciare la navata, così da consentire
+                    al fotografo di svolgere al meglio il proprio lavoro.
+                </p>
+            </div>
+        </details>
 
-        <div class="faq-item">
-            <h3>C'è un orario limite per il ricevimento?</h3>
-            <p>
-                Sì, la musica terminerà alle 00:00 e sarà necessario
-                lasciare la location entro le 00:30, nel rispetto
-                delle disposizioni comunali.
-            </p>
-        </div>
+        <details class="faq-item" name="wedding-faq">
+            <summary>
+                C'è un orario limite per il ricevimento?
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    Sì, la musica terminerà alle 00:00 e sarà necessario
+                    lasciare la location entro le 00:30, nel rispetto
+                    delle disposizioni comunali.
+                </p>
+            </div>
+        </details>
 
     </div>
 
@@ -1168,6 +1287,7 @@ href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-mach
         Per qualsiasi altro dubbio o necessità,
         non esitate a contattarci 🤍
     </p>
+
 </div>
 
 
@@ -1581,43 +1701,6 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape" && modal && modal.style.display === "flex") {
         closeGiftModal();
     }
-});
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const cards = document.querySelectorAll(".card");
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-        cards.forEach(card => card.classList.add("show"));
-        return;
-    }
-
-    const observer = new IntersectionObserver(
-        (entries, currentObserver) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    currentObserver.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.08,
-            rootMargin: "0px 0px -25px 0px"
-        }
-    );
-
-    cards.forEach((card, index) => {
-        card.style.transitionDelay =
-            `${Math.min(index * 70, 350)}ms`;
-
-        observer.observe(card);
-    });
 });
 </script>
 
